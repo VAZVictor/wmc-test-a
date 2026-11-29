@@ -3,6 +3,7 @@ package at.htl.lostfound.boundary;
 import at.htl.lostfound.model.ClaimRequest;
 import at.htl.lostfound.model.FoundItem;
 import at.htl.lostfound.service.FoundItemService;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
@@ -19,8 +20,13 @@ import java.util.List;
 @Produces(MediaType.APPLICATION_JSON)
 public class FoundItemResource {
 
+
+    private final FoundItemService service;
+
     @Inject
-    FoundItemService service;
+    public FoundItemResource(FoundItemService service) {
+        this.service = service;
+    }
 
     // TODO: @GET, Parameter mit @QueryParam("category")
     @GET
@@ -30,6 +36,7 @@ public class FoundItemResource {
 
     // TODO: @GET @Path("/{id}"), Parameter mit @PathParam("id")
     @GET
+    @Path("/{id}")
     public FoundItem get(@PathParam("id") long id) {
         return service.get(id);
     }

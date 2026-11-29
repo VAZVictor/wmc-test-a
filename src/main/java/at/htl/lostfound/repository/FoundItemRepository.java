@@ -3,6 +3,7 @@ package at.htl.lostfound.repository;
 import at.htl.lostfound.dao.Dao;
 import at.htl.lostfound.dao.DaoProducer;
 import at.htl.lostfound.model.FoundItem;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 import java.util.List;
@@ -10,10 +11,15 @@ import java.util.Optional;
 
 // TODO (Aufgabe 3): @ApplicationScoped + privates Feld Dao<FoundItem> + Konstruktor-Injection
 // des INTERFACES (Feld-Injection mit @Inject ist gleichwertig)
+@ApplicationScoped
 public class FoundItemRepository {
 
+    private final Dao<FoundItem> dao;
+
     @Inject
-    Dao<FoundItem> dao;
+    public FoundItemRepository(Dao<FoundItem> dao) {
+        this.dao = dao;
+    }
 
 
     public List<FoundItem> findAll() {

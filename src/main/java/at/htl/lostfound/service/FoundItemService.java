@@ -12,8 +12,12 @@ import java.util.List;
 @ApplicationScoped
 public class FoundItemService {
 
+    private final FoundItemRepository repository;
+
     @Inject
-    FoundItemRepository repository;
+    public FoundItemService(FoundItemRepository repository) {
+        this.repository = repository;
+    }
 
     public List<FoundItem> list(String category) {
         return category == null || category.isBlank()
@@ -32,7 +36,7 @@ public class FoundItemService {
 
     public FoundItem claim(long id, String owner) {
         FoundItem newItem = get(id);
-        if (newItem.claimedBy() != owner) {
+        if (newItem.claimedBy() != null) {
             throw new AlreadyClaimedException(id);
         }
 

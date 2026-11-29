@@ -1,7 +1,9 @@
 package at.htl.lostfound.repository;
 
 import at.htl.lostfound.dao.Dao;
+import at.htl.lostfound.dao.DaoProducer;
 import at.htl.lostfound.model.FoundItem;
+import jakarta.inject.Inject;
 
 import java.util.List;
 import java.util.Optional;
@@ -10,19 +12,28 @@ import java.util.Optional;
 // des INTERFACES (Feld-Injection mit @Inject ist gleichwertig)
 public class FoundItemRepository {
 
+    @Inject
+    Dao<FoundItem> dao;
+
+
     public List<FoundItem> findAll() {
-        throw new UnsupportedOperationException("TODO: delegieren");
+        return dao.findAll();
     }
 
     public Optional<FoundItem> findById(long id) {
-        throw new UnsupportedOperationException("TODO: delegieren");
+        return dao.findById(id);
     }
 
     public List<FoundItem> findByCategory(String category) {
-        throw new UnsupportedOperationException("TODO: findAll().stream(), equalsIgnoreCase-Filter, toList()");
+        return dao.findAll().stream()
+                .filter(cat -> cat.category().equalsIgnoreCase(category))
+                .toList();
     }
 
     public Optional<FoundItem> save(FoundItem item) {
-        throw new UnsupportedOperationException("TODO: id == null -> insert, sonst update");
+        if(item.id() == null) {
+            return Optional.of(dao.insert(item));
+        }
+        return dao.update(item);
     }
 }

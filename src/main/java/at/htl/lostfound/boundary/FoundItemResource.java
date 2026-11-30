@@ -46,7 +46,7 @@ public class FoundItemResource {
     // -> Response.created(URI.create(...)).entity(...).build()
     @POST
     public Response create(@Valid FoundItem item) {
-        FoundItem created =service.create(item);
+        FoundItem created = service.create(item);
 
         return Response.created(URI.create(String.format("/items/%s", created.id())))
                 .entity(created)

@@ -32,7 +32,7 @@ public class InMemoryDao<T extends Entity<T>> implements Dao<T> {
     }
 
     @Override
-    public Optional<T> update(T entity) {
+    public synchronized Optional<T> update(T entity) {
         Long id = entity.id();
         if(id == null || !entities.containsKey(id)) {
             return Optional.empty();
